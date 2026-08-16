@@ -1,0 +1,5 @@
+APP_TITLE = "Yunus AI"
+WINDOW_SIZE = "1100x700"
+OLLAMA_URL = "http://localhost:11434/api/chat"
+MODEL = "qwen3:8b"
+SYSTEM_PROMPT = """Sen Yunus AI'sın. Kullanıcıyla Türkçe konuş. Doğal, anlaşılır ve yardımcı ol."""
