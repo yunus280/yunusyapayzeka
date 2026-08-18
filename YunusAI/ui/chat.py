@@ -3,18 +3,20 @@ import customtkinter as ctk
 
 class ChatView(ctk.CTkFrame):
     def __init__(self, master, send_callback, **kwargs):
-        super().__init__(master, **kwargs)
+        super().__init__(master, fg_color="transparent", **kwargs)
 
         self.send_callback = send_callback
-
-        # ============================================================
-        # MESAJ ALANI
-        # ============================================================
 
         self.messages = ctk.CTkTextbox(
             self,
             wrap="word",
-            font=("Segoe UI", 15)
+            font=("Segoe UI", 15),
+            corner_radius=16,
+            border_width=1,
+            fg_color="#101827",
+            border_color="#1F2A3C",
+            text_color="#E5E7EB",
+            height=350,
         )
 
         self.messages.pack(
@@ -25,10 +27,6 @@ class ChatView(ctk.CTkFrame):
         )
 
         self.messages.configure(state="disabled")
-
-        # ============================================================
-        # ALT PANEL
-        # ============================================================
 
         bottom = ctk.CTkFrame(
             self,
@@ -41,14 +39,17 @@ class ChatView(ctk.CTkFrame):
             pady=(0, 12)
         )
 
-        # ============================================================
-        # YAZI KUTUSU
-        # ============================================================
-
         self.entry = ctk.CTkEntry(
             bottom,
-            height=45,
-            placeholder_text="Yunus'a bir şey yaz..."
+            height=46,
+            placeholder_text="Yunus'a bir şey yaz...",
+            corner_radius=14,
+            border_width=1,
+            fg_color="#0F172A",
+            border_color="#334155",
+            text_color="#F8FAFC",
+            placeholder_text_color="#94A3B8",
+            font=("Segoe UI", 14)
         )
 
         self.entry.pack(
@@ -58,26 +59,21 @@ class ChatView(ctk.CTkFrame):
             padx=(0, 8)
         )
 
-        self.entry.bind(
-            "<Return>",
-            self._enter
-        )
-
-        # ============================================================
-        # GÖNDER BUTONU
-        # ============================================================
+        self.entry.bind("<Return>", self._enter)
 
         self.send_button = ctk.CTkButton(
             bottom,
             text="Gönder",
-            width=100,
-            height=45,
+            width=110,
+            height=46,
+            corner_radius=14,
+            fg_color="#14B8A6",
+            hover_color="#0F9E94",
+            font=("Segoe UI", 13, "bold"),
             command=self._send
         )
 
-        self.send_button.pack(
-            side="right"
-        )
+        self.send_button.pack(side="right")
 
     # ================================================================
     # ENTER

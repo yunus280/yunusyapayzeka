@@ -2,6 +2,7 @@
 # YUNUS AI - MİKROFON
 # ============================================================
 
+import importlib.util
 import threading
 import time
 
@@ -16,8 +17,9 @@ class MicrophoneManager:
     def __init__(self):
         self.listening = False
         self.stop_requested = False
+        self._pyaudio_missing = importlib.util.find_spec("pyaudio") is None
 
-        if sr:
+        if sr and not self._pyaudio_missing:
             self.recognizer = sr.Recognizer()
 
             # Konuşmanın erken kesilmesini önlemek için
@@ -27,9 +29,22 @@ class MicrophoneManager:
 
             # Otomatik enerji ayarı
             self.recognizer.dynamic_energy_threshold = True
+        else:
+            self.recognizer = None
 
     def available(self):
-        return sr is not None
+        if sr is None:
+            return False
+        if importlib.util.find_spec("pyaudio") is None:
+            return False
+        return True
+
+    def _missing_pyaudio_message(self):
+        return (
+            "Mikrofon için PyAudio eksik. Python 3.12/3.11 kullanarak şu komutla kur: "
+            "py -3.12 -m pip install SpeechRecognition PyAudio. "
+            "Python 3.14 ile PyAudio uyumsuzdur."
+        )
 
     def stop(self):
         self.stop_requested = True
@@ -37,11 +52,8 @@ class MicrophoneManager:
 
     def listen(self, callback):
 
-        if not sr:
-            callback(
-                None,
-                "SpeechRecognition kurulu değil."
-            )
+        if not self.available():
+            callback(None, self._missing_pyaudio_message())
             return
 
         if self.listening:
